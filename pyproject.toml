@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-agent-reviewer"
+version = "0.1.0"
+description = "Run many independent reviewer agents over your code and merge their findings."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Thiago Rodrigues" }]
+keywords = ["code-review", "static-analysis", "multi-agent", "ai-agents", "linting"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/thiagoger/multi-agent-reviewer"
+
+[project.scripts]
+agent-review = "agent_reviewer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agent_reviewer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
